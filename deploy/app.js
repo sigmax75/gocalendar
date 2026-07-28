@@ -12,6 +12,7 @@
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var SCOPES = 'https://www.googleapis.com/auth/calendar openid';
   var MEMO_DEBOUNCE_MS = 500;
+  var FIXED_CLIENT_ID = '678172749571-6n3kqc0ov80q7d3mrii5rskkfm7sfv0e.apps.googleusercontent.com';
 
   // State
   var currentYear = new Date().getFullYear();
@@ -26,7 +27,6 @@
   // DOM references
   var settingsScreen = document.getElementById('settings-screen');
   var calendarScreen = document.getElementById('calendar-screen');
-  var clientIdInput = document.getElementById('client-id-input');
   var calendarIdInput = document.getElementById('calendar-id-input');
   var settingsSaveBtn = document.getElementById('settings-save-btn');
   var settingsBtn = document.getElementById('settings-btn');
@@ -54,10 +54,10 @@
   var dayDetailAdd = document.getElementById('day-detail-add');
   // Utility functions
   function getCalendarId() {
-    return localStorage.getItem('goCalendarId') || '';
+    return localStorage.getItem('goCalendarId') || 'primary';
   }
   function getClientId() {
-    return localStorage.getItem('goClientId') || '';
+    return FIXED_CLIENT_ID;
   }
   function getAccessToken() {
     return sessionStorage.getItem('goAccessToken') || '';
@@ -90,7 +90,6 @@
     settingsScreen.classList.remove('hidden');
     calendarScreen.classList.add('hidden');
     eventModal.classList.add('hidden');
-    clientIdInput.value = getClientId();
     calendarIdInput.value = getCalendarId();
   }
   function showCalendar() {
@@ -859,14 +858,10 @@
   // Event listeners
   function bindEvents() {
     settingsSaveBtn.addEventListener('click', function() {
-      var clientId = clientIdInput.value.trim();
       var calendarId = calendarIdInput.value.trim();
-      if (!clientId || !calendarId) {
-        alert('クライアントIDとカレンダーIDを入力してください');
-        return;
+      if (calendarId) {
+        localStorage.setItem('goCalendarId', calendarId);
       }
-      localStorage.setItem('goClientId', clientId);
-      localStorage.setItem('goCalendarId', calendarId);
       initTokenClient();
       requestToken();
     });
@@ -916,10 +911,7 @@
     buildYearSelect();
     buildMonthButtons();
     bindEvents();
-    var clientId = getClientId();
-    var calendarId = getCalendarId();
     var token = getAccessToken();
-    if (!clientId || !calendarId) { showSettings(); return; }
     if (token) { showCalendar(); renderAll(); }
     else { initTokenClient(); requestToken(); }
   }
