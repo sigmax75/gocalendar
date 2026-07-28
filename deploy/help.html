@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go! カレンダー ヘルプ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Noto Sans JP", "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif; background: #f8f9fa; color: #202124; min-height: 100vh; line-height: 1.8; }
+        .help-header { background: #ffffff; padding: 24px 10%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #dadce0; position: sticky; top: 0; z-index: 100; }
+        .help-header-title { font-size: 1.4rem; font-weight: 700; color: #1a73e8; }
+        .help-header-back { color: #1a73e8; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: opacity 0.2s; }
+        .help-header-back:hover { opacity: 0.7; }
+        .help-body { padding: 40px 10% 80px; }
+        .toc { background: #ffffff; border: 1px solid #dadce0; border-radius: 12px; padding: 24px 32px; margin-bottom: 48px; }
+        .toc-title { font-size: 1.1rem; font-weight: 700; color: #1a73e8; margin-bottom: 12px; }
+        .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .toc-list a { color: #1a73e8; text-decoration: none; font-size: 0.95rem; transition: opacity 0.2s; }
+        .toc-list a:hover { opacity: 0.7; text-decoration: underline; }
+        .section { margin-bottom: 48px; }
+        .section-title { font-size: 1.5rem; font-weight: 700; color: #1a73e8; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #dadce0; }
+        .section p { margin-bottom: 12px; }
+        .step-block { margin: 24px 0; padding: 20px 24px; background: #ffffff; border-radius: 10px; border: 1px solid #dadce0; border-left: 4px solid #1a73e8; }
+        .step-title { font-size: 1.15rem; font-weight: 700; color: #1a73e8; margin-bottom: 12px; }
+        .step-block ol, .step-block ul { padding-left: 1.5em; display: flex; flex-direction: column; gap: 6px; }
+        .step-block li { line-height: 1.8; }
+        .step-sub { margin-top: 8px; padding-left: 1.2em; }
+        .step-sub li { list-style-type: disc; }
+        code { background: #e8f0fe; color: #202124; padding: 2px 8px; border-radius: 4px; font-size: 0.9em; font-family: "Consolas", "Monaco", monospace; }
+        a { color: #1a73e8; }
+        .notice-box { background: rgba(255, 204, 0, 0.08); border: 1px solid #ffcc00; border-radius: 10px; padding: 16px 20px; margin: 16px 0; color: #856404; font-size: 0.95rem; line-height: 1.7; }
+        .op-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+        .op-list li { padding: 10px 16px; background: #ffffff; border-radius: 8px; border: 1px solid #dadce0; border-left: 3px solid #1a73e8; }
+        .op-list li strong { color: #1a73e8; }
+        .shortcut-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        .shortcut-table th { text-align: left; padding: 10px 16px; background: #e8f0fe; color: #1a73e8; font-weight: 600; border-bottom: 1px solid #dadce0; }
+        .shortcut-table td { padding: 10px 16px; border-bottom: 1px solid #dadce0; }
+        .shortcut-table td:first-child { font-family: "Consolas", "Monaco", monospace; color: #1a73e8; font-weight: 600; white-space: nowrap; }
+        .shortcut-table tr:hover { background: #e8f0fe; }
+        @media (max-width: 767px) {
+            .help-header { padding: 16px 5%; }
+            .help-header-title { font-size: 1.15rem; }
+            .help-body { padding: 24px 5% 60px; }
+            .toc { padding: 16px 20px; }
+            .step-block { padding: 16px 16px; }
+            .section-title { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="help-header">
+        <h1 class="help-header-title">Go! カレンダー ヘルプ</h1>
+        <a href="index.html" class="help-header-back">← カレンダーに戻る</a>
+    </header>
+    <div class="help-body">
+        <nav class="toc">
+            <h2 class="toc-title">目次</h2>
+            <ol class="toc-list">
+                <li><a href="#intro">1. はじめに</a></li>
+                <li><a href="#setup">2. 初期設定</a></li>
+                <li><a href="#basic">3. 基本操作</a></li>
+                <li><a href="#memo">4. メモ機能</a></li>
+                <li><a href="#shortcuts">5. キーボードショートカット</a></li>
+            </ol>
+        </nav>
+        <section id="intro" class="section">
+            <h2 class="section-title">1. はじめに</h2>
+            <p>Go! カレンダーはGoogleカレンダーと連携する予定管理ツールです。3か月分のカレンダーを一覧表示し、予定の追加・編集・削除ができます。</p>
+        </section>
+        <section id="setup" class="section">
+            <h2 class="section-title">2. 初期設定</h2>
+            <p>Go! カレンダーを使い始めるには、Google Cloud ConsoleでAPIの設定が必要です。以下の手順に沿って設定してください。</p>
+            <div class="step-block">
+                <h3 class="step-title">Step 1: Google Cloud Consoleでプロジェクトを作成</h3>
+                <ol>
+                    <li><a href="https://console.cloud.google.com" target="_blank" rel="noopener">https://console.cloud.google.com</a> にアクセス</li>
+                    <li>画面上部の「プロジェクトを選択」→「新しいプロジェクト」をクリック</li>
+                    <li>プロジェクト名を入力（例：<code>GoCalendar</code>）→「作成」</li>
+                </ol>
+            </div>
+            <div class="step-block">
+                <h3 class="step-title">Step 2: Google Calendar APIを有効化</h3>
+                <ol>
+                    <li>左メニュー「APIとサービス」→「ライブラリ」</li>
+                    <li>検索窓に<code>Google Calendar API</code>と入力</li>
+                    <li>「Google Calendar API」をクリック→「有効にする」</li>
+                </ol>
+            </div>
+            <div class="step-block">
+                <h3 class="step-title">Step 3: OAuth 2.0クライアントIDを作成</h3>
+                <ol>
+                    <li>左メニュー「APIとサービス」→「認証情報」</li>
+                    <li>「認証情報を作成」→「OAuthクライアントID」</li>
+                    <li>「同意画面を構成」を求められたら：
+                        <ul class="step-sub">
+                            <li>User Type：「外部」を選択→「作成」</li>
+                            <li>アプリ名：<code>GoCalendar</code></li>
+                            <li>ユーザーサポートメール：自分のメール</li>
+                            <li>デベロッパーの連絡先：自分のメール</li>
+                            <li>「保存して次へ」を数回クリック</li>
+                        </ul>
+                    </li>
+                    <li>「認証情報を作成」→「OAuthクライアントID」に戻る</li>
+                    <li>アプリケーションの種類：「ウェブアプリケーション」</li>
+                    <li>名前：<code>GoCalendar</code></li>
+                    <li>「承認済みのJavaScript生成元」に追加：
+                        <ul class="step-sub">
+                            <li><code>http://localhost</code>（ローカルテスト用）</li>
+                            <li><code>https://gocalendar.anlimitria.cloud</code>（本番用）</li>
+                        </ul>
+                    </li>
+                    <li>「作成」をクリック</li>
+                    <li>表示されるクライアントIDをコピー</li>
+                </ol>
+            </div>
+            <div class="step-block">
+                <h3 class="step-title">Step 4: テストユーザーを追加</h3>
+                <ol>
+                    <li>左メニュー「APIとサービス」→「OAuth同意画面」</li>
+                    <li>「テストユーザー」→「ユーザーを追加」</li>
+                    <li>自分のGoogleアカウントのメールアドレスを入力→「保存」</li>
+                </ol>
+            </div>
+            <div class="step-block">
+                <h3 class="step-title">Step 5: GoCalendarに設定を入力</h3>
+                <ol>
+                    <li>GoCalendarにアクセス</li>
+                    <li>設定画面が表示される</li>
+                    <li>GoCalendar設定画面の「Step 1」欄に、先ほどコピーしたクライアントIDを貼り付け</li>
+                    <li>Step 2にGoogleカレンダーID（通常はGmailアドレス）を入力
+                        <ul class="step-sub">
+                            <li>カレンダーIDの確認方法：Googleカレンダー → 設定 → カレンダーの設定 → カレンダーの統合</li>
+                        </ul>
+                    </li>
+                    <li>「保存してログイン」をクリック</li>
+                    <li>Googleのログイン画面→許可</li>
+                </ol>
+            </div>
+            <div class="notice-box">
+                「このアプリはGoogleで確認されていません」と表示されたら：「詳細」→「GoCalendar（安全ではないページ）に移動」をクリックしてください。
+            </div>
+        </section>
+        <section id="basic" class="section">
+            <h2 class="section-title">3. 基本操作</h2>
+            <ul class="op-list">
+                <li><strong>月の切り替え：</strong>月ボタン（1月〜12月）、◀▶ボタン、年ドロップダウン</li>
+                <li><strong>予定の追加：</strong>日付の数字をクリック</li>
+                <li><strong>予定の確認：</strong>日付セル（数字以外）をクリックで1日の予定一覧</li>
+                <li><strong>予定の編集：</strong>予定一覧から予定をクリック</li>
+                <li><strong>予定の削除：</strong>編集画面の「削除」ボタン</li>
+            </ul>
+        </section>
+        <section id="memo" class="section">
+            <h2 class="section-title">4. メモ機能</h2>
+            <ul class="op-list">
+                <li>各月のカレンダー横（PC）または下（スマホ）にメモ欄があります</li>
+                <li>入力後<strong>0.5秒で自動保存</strong>されます</li>
+                <li>ユーザーごと・月ごとに保存され、<strong>別端末からも共有</strong>できます</li>
+            </ul>
+        </section>
+        <section id="shortcuts" class="section">
+            <h2 class="section-title">5. キーボードショートカット</h2>
+            <table class="shortcut-table">
+                <thead>
+                    <tr>
+                        <th>キー</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>←</td><td>前月に移動</td></tr>
+                    <tr><td>→</td><td>翌月に移動</td></tr>
+                    <tr><td>N</td><td>今月に戻る</td></tr>
+                    <tr><td>Escape</td><td>モーダルを閉じる</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
