@@ -12,7 +12,7 @@
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var SCOPES = 'https://www.googleapis.com/auth/calendar openid';
   var MEMO_DEBOUNCE_MS = 500;
-  var FIXED_CLIENT_ID = '678172749571-6n3kqc0ov80q7d3mrii5rskkfm7sfv0e.apps.googleusercontent.com';
+  var FIXED_CLIENT_ID = '690585137602-tnap02o9sh2ft4imd8ll1plnen5s5s3l.apps.googleusercontent.com';
 
   // State
   var currentYear = new Date().getFullYear();
