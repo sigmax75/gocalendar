@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W9B6WZCZMC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W9B6WZCZMC');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go! カレンダー</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260723b">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div id="settings-screen" class="settings-screen">
+        <div class="settings-card">
+            <h2 class="settings-title">Go! カレンダー 設定</h2>
+            <p class="settings-subtitle">Googleカレンダーと連携して、シンプルに予定を管理</p>
+            <div class="settings-form">
+                <div class="settings-step">
+                    <div class="settings-step-number">1</div>
+                    <div class="settings-step-content">
+                        <label class="settings-label" for="client-id-input">GCPクライアントID</label>
+                        <input type="text" id="client-id-input" class="settings-input" placeholder="xxxxxxxxxxxx.apps.googleusercontent.com">
+                        <p class="settings-hint"><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a> &gt; APIとサービス &gt; 認証情報 から取得</p>
+                    </div>
+                </div>
+                <div class="settings-step">
+                    <div class="settings-step-number">2</div>
+                    <div class="settings-step-content">
+                        <label class="settings-label" for="calendar-id-input">GoogleカレンダーID（メールアドレス）</label>
+                        <input type="email" id="calendar-id-input" class="settings-input" placeholder="example@gmail.com">
+                        <p class="settings-hint">Googleカレンダーの設定 &gt; カレンダーの統合 から確認できます</p>
+                    </div>
+                </div>
+                <p class="settings-hint"><a href="help.html" target="_blank" rel="noopener">初期設定の詳しい手順はこちら</a></p>
+                <button id="settings-save-btn" class="settings-save-btn">保存してログイン</button>
+            </div>
+        </div>
+    </div>
+    <div id="calendar-screen" class="calendar-screen hidden">
+        <header class="header">
+            <div class="header-row">
+                <h1 class="header-title">Go! カレンダー</h1>
+                <div class="header-center">
+                    <button class="month-nav-btn" id="prev-month-btn" aria-label="前月">◀</button>
+                    <select id="year-select" class="year-select"></select>
+                    <span class="month-nav-label" id="month-nav-label">7月</span>
+                    <button class="month-nav-btn" id="next-month-btn" aria-label="翌月">▶</button>
+                </div>
+                <div class="header-right">
+                    <button id="settings-btn" class="header-icon-btn" title="設定">⚙</button>
+                    <a href="help.html" target="_blank" rel="noopener" class="header-icon-btn" title="ヘルプ">?</a>
+                    <button id="logout-btn" class="header-icon-btn" title="ログアウト">↩</button>
+                </div>
+            </div>
+            <nav class="month-buttons" id="month-buttons"></nav>
+        </header>
+        <main class="main-content" id="main-content">
+            <div id="calendars-container" class="calendars-container"></div>
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="loading-spinner"></div>
+            </div>
+        </main>
+    </div>
+    <div id="day-detail-overlay" class="day-detail-overlay hidden">
+        <div class="day-detail-card">
+            <div class="day-detail-header">
+                <h3 id="day-detail-title" class="day-detail-title"></h3>
+                <button id="day-detail-close" class="day-detail-close">×</button>
+            </div>
+            <div id="day-detail-list" class="day-detail-list"></div>
+            <button id="day-detail-add" class="day-detail-add">+ 予定を追加</button>
+        </div>
+    </div>
+    <div id="event-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <h3 id="modal-title" class="modal-title">予定を追加</h3>
+            <div class="modal-form">
+                <label class="modal-label" for="event-title-input">タイトル（必須）</label>
+                <input type="text" id="event-title-input" class="modal-input" placeholder="予定のタイトル">
+                <label class="modal-label" for="event-start-input">開始日時</label>
+                <input type="datetime-local" id="event-start-input" class="modal-input">
+                <label class="modal-label" for="event-end-input">終了日時</label>
+                <input type="datetime-local" id="event-end-input" class="modal-input">
+                <label class="modal-label" for="event-desc-input">説明（任意）</label>
+                <textarea id="event-desc-input" class="modal-input modal-textarea" placeholder="メモ・詳細"></textarea>
+                <div class="modal-actions">
+                    <button id="modal-save-btn" class="modal-save-btn">保存</button>
+                    <div class="modal-secondary-actions">
+                        <button id="modal-delete-btn" class="modal-delete-btn hidden">削除</button>
+                        <button id="modal-cancel-btn" class="modal-cancel-btn">キャンセル</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js?v=20260723b"></script>
+</body>
+</html>
